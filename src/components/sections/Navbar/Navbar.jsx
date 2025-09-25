@@ -1,23 +1,19 @@
-import navImg from '../../../assets/images/logo.png';
-import dollarImg from '../../../assets/images/dollar.png';
+import logo from '../../../assets/images/logo.webp';
 
 function Navbar() {
 
   return (
-    <>
-      <div className="navbar max-w-[75%] mx-auto">
-        <div className="flex-1">
-          <a className="text-xl">
-            <img src={navImg} alt="bpl dream xi's logo" className="" />
-          </a>
-        </div>
-        <div className="flex gap-2 items-center">
-          <span className="">6000000000</span>
-          <span className="">Coin</span>
-          <img src={dollarImg} alt="coin logo" className="" />
-        </div>
+    <nav className="px-32 py-[1.6rem] border border-gray-200">
+      <div className="flex gap-4 items-center">
+        <figure>
+          <img src={logo} alt="Customer Support Zone logo" className="w-15 h-20" />
+        </figure>
+        <h1 className="text-dark-01 font-bold text-[2.4rem]"> — Ticket System</h1>
       </div>
-    </>
+      <div className="">
+
+      </div>
+    </nav>
   )
 };
 
