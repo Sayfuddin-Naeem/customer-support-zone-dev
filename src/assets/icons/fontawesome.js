@@ -1,0 +1,7 @@
+import { library } from "@fortawesome/fontawesome-svg-core";
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import { faCalender, faCopyright } from "@fortawesome/free-regular-svg-icons";
+import { faLinkedinIn, faFacebook, faXTwitter } from "@fortawesome/free-brands-svg-icons";
+
+// Add only the icons you use
+library.add(faEnvelope, faCalender, faLinkedinIn, faFacebook, faXTwitter, faCopyright);
