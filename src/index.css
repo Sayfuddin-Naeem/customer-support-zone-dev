@@ -47,3 +47,13 @@
     box-sizing: border-box;
   }
 }
+
+@layer components{
+  .bg-gradient-01 {
+  background: var(--color-gradient-01); 
+}
+
+.bg-gradient-02 {
+  background: var(--color-gradient-02);
+}
+}
