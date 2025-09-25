@@ -1,11 +1,14 @@
 import './App.css'
-import Navbar from './components/sections/Navbar/Navbar'
+import NavbarDrawer from './components/sections/NavBarDrawer/NavBarDrawer';
+
+import StatesCounter from './components/sections/StatesCounter/StatesCounter';
+
 
 function App() {
 
   return (
     <>
-      <Navbar></Navbar>
+      <NavbarDrawer children={<StatesCounter />}></NavbarDrawer>
     </>
   )
 }

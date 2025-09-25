@@ -49,11 +49,20 @@
 }
 
 @layer components{
-  .bg-gradient-01 {
+  .bg-gradient{
   background: var(--color-gradient-01); 
 }
 
-.bg-gradient-02 {
-  background: var(--color-gradient-02);
+.bg-counter-01 {
+  background: url("./assets/images/vector1.png"), url("./assets/images/vector2.png"), var(--color-gradient-01);
+  background-repeat: no-repeat;
+  background-position: left, right, center;
 }
+
+.bg-counter-02 {
+  background: url("./assets/images/vector1.png"), url("./assets/images/vector2.png"), var(--color-gradient-02);
+  background-repeat: no-repeat;
+  background-position: left, right, center;
+}
+
 }
