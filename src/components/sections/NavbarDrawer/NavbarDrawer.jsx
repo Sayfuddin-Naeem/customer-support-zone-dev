@@ -36,7 +36,7 @@ function NavbarDrawer({ children }) {
           </div>
 
           {/* nav logo */}
-          <PageLogo className='text-dark-01'></PageLogo>
+          <PageLogo headingClass={'text-dark-01'}></PageLogo>
 
           {/* Desktop menu */}
           <div className="hidden flex-none lg:block">

@@ -7,7 +7,7 @@ function FooterContent() {
   return (
     <div className="grid place-items-center lg:place-items-start grid-cols-1 gap-12 2xl:gap-40 lg:grid-cols-[1.5fr_repeat(4,1fr)] text-center lg:text-left">
         <div className="flex flex-col items-center lg:items-start gap-[1.6rem]">
-            <PageLogo className='text-white'></PageLogo>
+            <PageLogo headingClass={'text-white'}></PageLogo>
             <p className="text-dark-06 text-center lg:text-justify mt-[1.6rem]">
                 The Customer Support Zone (CSZ) is a modern, React-based application designed to streamline and enhance the ticket management process. Our intuitive interface allows users to effortlessly submit, track, and review the status of their support tickets.
             </p>
