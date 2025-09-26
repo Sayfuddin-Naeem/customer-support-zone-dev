@@ -1,5 +1,6 @@
 import React from 'react';
-import NavMenu, { NavLogo } from './NavMenu';
+import NavMenu from './NavMenu';
+import PageLogo from '../../shared/PageLogo';
 
 function NavbarDrawer({ children }) {
   return (
@@ -35,7 +36,7 @@ function NavbarDrawer({ children }) {
           </div>
 
           {/* nav logo */}
-          <NavLogo></NavLogo>
+          <PageLogo className='text-dark-01'></PageLogo>
 
           {/* Desktop menu */}
           <div className="hidden flex-none lg:block">
@@ -44,7 +45,7 @@ function NavbarDrawer({ children }) {
         </div>
 
         {/* Main content (everything except navbar) */}
-        <div className="p-6 flex-1">{children}</div>
+        <div className="flex-1">{children}</div>
       </div>
 
       {/* Sidebar / Drawer menu */}

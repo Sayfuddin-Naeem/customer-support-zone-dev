@@ -4,9 +4,9 @@ import React from 'react';
 
 function CounterCard({className = '', cardName, count}) {
   return (
-    <div className={`w-full flex flex-col justify-center items-center gap-12 p-16 rounded-[0.8rem] ${className}`}>
-        <p className="text-white text-[2.4rem]">{cardName}</p>
-        <p className="text-white text-[6rem]">{count}</p>
+    <div className={`w-full flex flex-col justify-center items-center gap-6 p-16 rounded-[0.8rem] ${className}`}>
+        <p className="text-white text-[1.8rem] lg:text-[2.4rem]">{cardName}</p>
+        <p className="text-white text-[4rem] lg:text-[6rem]">{count}</p>
     </div>
   )
 }

@@ -5,8 +5,6 @@
 @theme{
 
   /* color */
-  --color-main: #E7FE29;
-  --color-main-02: #FACC15;
   --color-bg-btn: #02A53B;
   --color-bg-body: #f5f5f5;
   --color-badge-01: #B9F8CF;
@@ -22,6 +20,7 @@
   --color-dark-04: #001931;
   --color-dark-05: #627382;
   --color-dark-06: #A1A1AA;
+  --color-dark-07: #FAFAFA;
   --color-gradient-01: linear-gradient(125.07deg, #632EE3,#9F62F2 100%);
   --color-gradient-02: linear-gradient(90.00deg, #54CF68, #00827A 100%);
   
