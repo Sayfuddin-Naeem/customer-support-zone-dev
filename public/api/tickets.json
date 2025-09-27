@@ -14,7 +14,7 @@
     "description": "I requested a password reset but the link I received says it's expired, even though it was sent just a few minutes ago. I need to access my account urgently.",
     "customer": "John Smith",
     "priority": "Medium",
-    "status": "In Progress",
+    "status": "Open",
     "createdAt": "09/24/2025"
   },
   {
@@ -41,7 +41,7 @@
     "description": "My last invoice shows a charge for a service I canceled last month. Please investigate and correct the charge.",
     "customer": "Sarah Green",
     "priority": "High",
-    "status": "In Progress",
+    "status": "Open",
     "createdAt": "09/24/2025"
   },
   {
@@ -50,7 +50,7 @@
     "description": "I canceled my subscription two weeks ago, but I just received an email about my upcoming renewal. Can you confirm the cancellation has been processed?",
     "customer": "Chris Davis",
     "priority": "High",
-    "status": "In Progress",
+    "status": "Open",
     "createdAt": "09/24/2025"
   },
   {
@@ -68,7 +68,7 @@
     "description": "I'd love to see a dark mode option for the web application. It would be much easier on my eyes during late-night use.",
     "customer": "Michael Johnson",
     "priority": "Low",
-    "status": "In Progress",
+    "status": "Open",
     "createdAt": "09/24/2025"
   },
   {
@@ -86,7 +86,7 @@
     "description": "My order history shows items I didn't purchase. Can you please correct this and ensure my account information is secure?",
     "customer": "Daniel Taylor",
     "priority": "High",
-    "status": "In Progress",
+    "status": "Open",
     "createdAt": "09/24/2025"
   },
   {
@@ -113,7 +113,7 @@
     "description": "I'm having trouble understanding the API endpoint for fetching user data. The documentation seems a bit unclear. Can I get some clarification?",
     "customer": "Chloe Martinez",
     "priority": "Low",
-    "status": "In Progress",
+    "status": "Open",
     "createdAt": "09/24/2025"
   },
   {
