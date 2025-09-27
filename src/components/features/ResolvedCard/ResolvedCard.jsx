@@ -1,9 +1,9 @@
 import React from 'react'
 
-function ResolvedCard() {
+function ResolvedCard({task}) {
   return (
     <div className="bg-bg-resolve px-[1.6rem] py-8 shadow-card rounded-xl">
-      Incorrect Billing Address
+      {task.title}
     </div>
   );
 }
