@@ -25,7 +25,7 @@ function TicketSection({eventHandler}) {
             <TicketSectionChild
                 heading={"Task Status"}
                 children={<TaskStatus />}
-                childClassName={""}
+                childClassName={"flex flex-col gap-6.5"}
             />
             <TicketSectionChild
                 heading={"Resolved Task"}

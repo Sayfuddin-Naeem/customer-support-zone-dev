@@ -7,7 +7,7 @@ function CustomerTickets({ticketsData, eventHandler}) {
   const handleCustomerTicket = (id)=> {
     const data = tickets.find(elm => elm.id === id);
     eventHandler(data);
-    console.log("From ticket container");
+    // console.log("From ticket container");
   };
   
   return (

@@ -15,7 +15,8 @@ function MainContent() {
       ...prev,
       progress: countDataLS("status"),
     }));
-    console.log("From main container", counter);
+
+    // console.log("From main container", counter);
   };
 
   return (
