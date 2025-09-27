@@ -2,13 +2,18 @@ import React from 'react'
 import StatusCard from '../../features/StatusCard/StatusCard';
 import { getDataFromLS } from '../../../utils/LocalStorage';
 
-function TaskStatus() {
+function TaskStatus({eventHandler}) {
   const tasks = getDataFromLS("status");
+  // console.log(tasks);
 
   return (
     <>
       {
-        tasks.map((elm) => <StatusCard key={elm.id} task={elm} />)
+        (tasks.length ?
+          tasks.map((elm) => {
+            return <StatusCard key={elm.id} onClick={eventHandler} task={elm} />
+          }) :
+          <p className="text-dark-05">There are no tasks in progress right now.</p>)
       }
     </>
   );
