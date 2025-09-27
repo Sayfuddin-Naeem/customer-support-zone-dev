@@ -1,7 +1,7 @@
 
-export const getDataFromLS = (place) => {
+export function getDataFromLS(place){
     const location = `${place.toLowerCase()}Data`;
-    const data = JSON.parse(localStorage.getItem(location)) || [];
+    let data = JSON.parse(localStorage.getItem(location)) || [];
 
     return data;
 };
@@ -19,6 +19,7 @@ export const setDataToLS = (curData, place) => {
     
     try {
         localStorage.setItem(location, JSON.stringify(dataFromLs));
+        // console.log("from setData", dataFromLs);
         return true;
 
     } catch (e) {
@@ -33,10 +34,15 @@ export const setDataToLS = (curData, place) => {
 };
 
 export function removeDataFromLS(id, place){
-    const dataFromLs = getDataFromLS(place);
-    const updatedData = dataFromLs.map(elm => elm.id !== id);
+    const location = `${place.toLowerCase()}Data`;
+    id = parseInt(id);
 
-    return setDataToLS(updatedData, place);
+    const dataFromLs = getDataFromLS(place);
+    const updatedData = dataFromLs.filter(elm => elm.id !== id);
+
+    localStorage.setItem(location, JSON.stringify(updatedData));
+
+    return true;
 }
 
 export function countDataLS(place){

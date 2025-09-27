@@ -1,36 +1,50 @@
-import React, { Suspense } from 'react'
+import React, { use, useState } from 'react'
 import CustomerTickets from './CustomerTickets';
 import TaskStatus from './TaskStatus';
 import TaskResolved from './TaskResolved';
-import getDataFromAPI from '../../../services/getDataFromAPI';
+import TaskForMobile from './TaskForMobile';
 
-function TicketSection({eventHandler}) {
+function TicketSection({eventHandler, fetchPromise}) {
+    const initialData = use(fetchPromise);
+    const [tickets, setTickets] = useState(initialData);
+
+    const {handleTicket, handleTask} = eventHandler;
+
+    function handleTaskEvent(id){
+        handleTask(id);
+        // console.log(setTickets);
+        setTickets(prev => prev.filter(elm => elm.id !== id))
+        // console.log("ticketSection removeId");
+    }
+
   return (
     <div className='grid grid-cols-1 lg:grid-cols-[5fr_1fr] gap-12.5 px-12 lg:px-32 pb-15 lg:pb-32 mt-10 lg:mt-0'>
-        <Suspense
-            fallback={<span className="mx-auto w-15 loading loading-bars"></span>}>
+        
+        <TaskForMobile eventHandler={handleTaskEvent} />
 
-            <TicketSectionChild
-                heading={"Customer Tickets"}
-                children={
-                    <CustomerTickets
-                        eventHandler={eventHandler}
-                        ticketsData={getDataFromAPI()}
-                    />
-                }
-                childClassName={"grid lg:grid-cols-[repeat(auto-fill,minmax(51.3rem,1fr))] gap-6"} />
-        </Suspense>
+        <TicketSectionChild
+            heading={"Customer Tickets"}
+            children={
+                <CustomerTickets
+                    eventHandler={handleTicket}
+                    ticketsData={tickets}
+                />
+            }
+            childClassName={"grid lg:grid-cols-[repeat(auto-fill,minmax(51.3rem,1fr))] gap-6"}
+        />
 
         <div className="hidden lg:flex lg:flex-col lg:gap-12">
             <TicketSectionChild
                 heading={"Task Status"}
-                children={<TaskStatus />}
+                children={<TaskStatus
+                    eventHandler={handleTaskEvent} />
+                }
                 childClassName={"flex flex-col gap-6.5"}
             />
             <TicketSectionChild
                 heading={"Resolved Task"}
                 children={<TaskResolved />}
-                childClassName={""}
+                childClassName={"flex flex-col gap-6.5"}
             />
         </div>
     </div>

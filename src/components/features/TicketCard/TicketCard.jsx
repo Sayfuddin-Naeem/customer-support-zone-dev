@@ -12,12 +12,17 @@ function TicketCard({ticket, clickHandle}) {
     const cardHandler = ()=> {
         if(open){
             setOpen(prev => !prev);
-            clickHandle(id);
+            clickHandle(ticket);
         }
-        console.log("From ticket");
+        // console.log("From ticket");
     };
 
     const {badgeClass, circleClass, badgeTextClass, priorityTextClass} = classFormatting(open, priority);
+
+
+    if(hasDataLS(id, "resolved")){
+        return null;
+    }
 
   return (
     <div onClick={cardHandler}  className="card bg-base-100 card-xl shadow-card">
