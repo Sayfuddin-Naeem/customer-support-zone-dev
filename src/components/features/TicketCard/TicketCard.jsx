@@ -1,14 +1,19 @@
 import React, { useState } from 'react'
+import { hasDataLS } from '../../../utils/LocalStorage';
 
-function TicketCard({ticket, onClick}) {
+function TicketCard({ticket, clickHandle}) {
     const [open, setOpen] = useState(true);
     const {id, title, description, customer, priority, status, createdAt} = ticket;
+
+    if(open && hasDataLS(id, "status")){
+        setOpen(prev => !prev);
+    }
 
     const cardHandler = ()=> {
         if(open){
             setOpen(prev => !prev);
+            clickHandle(id);
         }
-        onClick(id);
         console.log("From ticket");
     };
 

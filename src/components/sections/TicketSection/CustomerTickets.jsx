@@ -14,7 +14,7 @@ function CustomerTickets({ticketsData, eventHandler}) {
     <>
       {
         tickets.map(ticket => {
-          return <TicketCard key={ticket.id} onClick={handleCustomerTicket}  ticket={ticket}></TicketCard>;
+          return <TicketCard key={ticket.id} clickHandle={handleCustomerTicket}  ticket={ticket}></TicketCard>;
         })
       }
     </>

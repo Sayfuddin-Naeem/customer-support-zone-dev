@@ -38,3 +38,13 @@ export function removeDataFromLS(id, place){
 
     return setDataToLS(updatedData, place);
 }
+
+export function countDataLS(place){
+    return getDataFromLS(place).length;
+}
+
+export function hasDataLS(id, place){
+    const hasCurData = getDataFromLS(place).find(elm => elm.id === id);
+
+    return hasCurData ? true : false;
+}
