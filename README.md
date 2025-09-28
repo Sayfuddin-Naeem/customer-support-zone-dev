@@ -1,16 +1,42 @@
-# React + Vite
+# Customer Support Zone Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+---
 
-Currently, two official plugins are available:
+## Answer to the all question
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+ ### 1. What is JSX, and why is it used?
+ #### Ans:
+  JSX: JSX stands for JavaScript XML. It is a syntax extension for JavaScript that looks like HTML but is actually transformed into pure JavaScript.
 
-## React Compiler
+  It is used basically some reason, we can do coding in a declarative way, reading code easier and fastest way. We can combine logic, markup, and design rule together no need to file change for these. We can embedded any valid JavaScript expression in curly braces({}).
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+  ---
 
-## Expanding the ESLint configuration
+ ### 2. What is the difference between State and Props?
+ #### Ans:
+  Difference: The main difference between state and props in react, the props are immutable, only readable, data passed down from a parent, while states are mutable data managed locally within the component.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+  ---
+
+ ### 3. What is the useState hook, and how does it work?
+ #### Ans:
+  useState: The useState is a hook, the hook is a special type of function in react. The useState hook, allows to add state to a functional component.
+  It is imported from react and called in a functional component. Firstly, we give a initial value, the value can be any valid js data type. It returns an array with two elements. First one the state value and second one is setState function.
+  When we change the state value with setState function, the component is re-rendered.
+
+  ---
+
+### 4. How can you share state between components in React?
+#### Ans:
+  We can share state between components in react through a way called Lifting State Up, where the state is declared in common immediate parent and share and controlled by its parent.
+
+  ---
+
+### 5. How is event handling done in React?
+#### Ans:
+  The event handling in react is similar to HTML event handling. The main difference are naming convention and declaration way.
+
+
+  ---
+
+  
