@@ -1,13 +1,12 @@
-import React from 'react'
+import React, { use } from 'react'
 import TicketCard from '../../features/TicketCard/TicketCard';
 
-function CustomerTickets({ticketsData, eventHandler}) {
-  
-  // console.log("customerTicket removeId", removeId);
+function CustomerTickets({ tickets, setTickets, fetchPromise, eventHandler }) {
+  const initialData = use(fetchPromise);
 
-  // if(removeId){
-  //   setTickets(prev => prev.filter(elm => elm.id !== removeId));
-  // }
+  if(tickets.length === 0 && initialData.length > 0){
+    setTickets(initialData);
+  }
 
   const handleCustomerTicket = (data)=> {
     eventHandler({id: data.id, title: data.title});
@@ -17,7 +16,7 @@ function CustomerTickets({ticketsData, eventHandler}) {
   return (
     <>
       {
-        ticketsData.map(ticket => {
+        tickets.map(ticket => {
           return <TicketCard key={ticket.id} clickHandle={handleCustomerTicket}  ticket={ticket}></TicketCard>;
         })
       }

@@ -1,4 +1,4 @@
-import React, { Suspense, useState } from 'react'
+import React, { useState } from 'react'
 import StatesCounter from '../StatesCounter/StatesCounter';
 import TicketSection from '../TicketSection/TicketSection';
 import getDataFromAPI from '../../../services/getDataFromAPI';
@@ -42,15 +42,11 @@ function MainContent() {
   return (
     <div className='bg-bg-body flex flex-col items-center justify-center relative'>
         <StatesCounter counter={counter}></StatesCounter>
+        <TicketSection
+          eventHandler={{handleTicket, handleTask}}
+          fetchPromise={fetchPromise}>
+        </TicketSection>
 
-        <Suspense
-          fallback={<span className="absolute bottom-10 w-15 loading loading-bars"></span>}>
-            <TicketSection
-              eventHandler={{handleTicket, handleTask}}
-              fetchPromise={fetchPromise}>
-              </TicketSection>
-             
-        </Suspense>
     </div>
   )
 }

@@ -6,7 +6,7 @@ function BodyContent() {
   return (
     <>
       <MainContent></MainContent>
-      <Footer></Footer>      
+      <Footer></Footer>
     </>
   )
 }

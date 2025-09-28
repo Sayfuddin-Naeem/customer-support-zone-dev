@@ -1,13 +1,11 @@
-import React, { use, useState } from 'react'
+import React, { Suspense, useState } from 'react'
 import CustomerTickets from './CustomerTickets';
 import TaskStatus from './TaskStatus';
 import TaskResolved from './TaskResolved';
 import TaskForMobile from './TaskForMobile';
 
 function TicketSection({eventHandler, fetchPromise}) {
-    const initialData = use(fetchPromise);
-    const [tickets, setTickets] = useState(initialData);
-
+    const [tickets, setTickets] = useState([]);
     const {handleTicket, handleTask} = eventHandler;
 
     function handleTaskEvent(id){
@@ -22,16 +20,23 @@ function TicketSection({eventHandler, fetchPromise}) {
         
         <TaskForMobile eventHandler={handleTaskEvent} />
 
-        <TicketSectionChild
-            heading={"Customer Tickets"}
-            children={
-                <CustomerTickets
-                    eventHandler={handleTicket}
-                    ticketsData={tickets}
-                />
-            }
-            childClassName={"grid lg:grid-cols-[repeat(auto-fill,minmax(51.3rem,1fr))] gap-6"}
-        />
+        <Suspense
+          fallback={<span className="mx-auto w-15 loading loading-bars"></span>}>
+            <TicketSectionChild
+                heading={"Customer Tickets"}
+                children={
+                    <CustomerTickets
+                        eventHandler={handleTicket}
+                        fetchPromise={fetchPromise}
+                        tickets={tickets}
+                        setTickets={setTickets}
+
+                    />
+                }
+                childClassName={"grid lg:grid-cols-[repeat(auto-fill,minmax(51.3rem,1fr))] gap-6"}
+            />
+             
+        </Suspense>
 
         <div className="hidden lg:flex lg:flex-col lg:gap-12">
             <TicketSectionChild

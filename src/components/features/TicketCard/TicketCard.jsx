@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { toast } from 'react-toastify';
 import { hasDataLS } from '../../../utils/LocalStorage';
 
 function TicketCard({ticket, clickHandle}) {
@@ -11,6 +12,7 @@ function TicketCard({ticket, clickHandle}) {
 
     const cardHandler = ()=> {
         if(open){
+            toast.info(`${title} is in progress`);
             setOpen(prev => !prev);
             clickHandle(ticket);
         }
